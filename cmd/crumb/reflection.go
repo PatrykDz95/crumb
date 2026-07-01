@@ -7,8 +7,8 @@ import (
 	"strings"
 )
 
-func reflect(cmd Command) bool {
-	fmt.Println("\n Before using AI")
+func reflect(cmd Command) {
+	fmt.Println("\nBefore using AI")
 
 	reader := bufio.NewReader(os.Stdin)
 
@@ -21,11 +21,23 @@ func reflect(cmd Command) bool {
 	goal = strings.TrimSpace(goal)
 	tried = strings.TrimSpace(tried)
 
-	fmt.Println("\n--- Reflection ---")
+	fmt.Println("\n---")
 	fmt.Println("Goal:", goal)
 	fmt.Println("Tried:", tried)
-	fmt.Println("------------------\n")
+	fmt.Println("---\n")
+}
 
-	// assume as completed if the user acknowledges that he has sinned and wrote something here
-	return goal != "" || tried != ""
+func shouldReflect(cmd Command) bool {
+	if len(cmd.Args) == 0 {
+		return false
+	}
+
+	// ignore flags
+	if cmd.Args[0] == "--continue" ||
+		cmd.Args[0] == "--resume" ||
+		cmd.Args[0] == "--help" {
+		return false
+	}
+
+	return true
 }
